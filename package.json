@@ -1,0 +1,83 @@
+{
+  "name": "@luce/plugin-sdk",
+  "version": "1.9.0",
+  "description": "TypeScript declarations and JSON schemas for LuceDesk plugins",
+  "author": "Sionspota",
+  "license": "UNLICENSED",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./canvas": {
+      "types": "./canvas.d.ts"
+    },
+    "./card": {
+      "types": "./card.d.ts"
+    },
+    "./color": {
+      "types": "./color.d.ts"
+    },
+    "./gpu": {
+      "types": "./gpu.d.ts"
+    },
+    "./hover": {
+      "types": "./hover.d.ts"
+    },
+    "./icon-filter": {
+      "types": "./icon-filter.d.ts"
+    },
+    "./icons": {
+      "types": "./icons.d.ts"
+    },
+    "./layout": {
+      "types": "./layout.d.ts"
+    },
+    "./motion": {
+      "types": "./motion.d.ts"
+    },
+    "./params": {
+      "types": "./params.d.ts"
+    },
+    "./scene": {
+      "types": "./scene.d.ts"
+    },
+    "./selection": {
+      "types": "./selection.d.ts"
+    },
+    "./text": {
+      "types": "./text.d.ts"
+    },
+    "./transition": {
+      "types": "./transition.d.ts"
+    }
+  },
+  "files": [
+    "index.d.ts",
+    "card.d.ts",
+    "gpu.d.ts",
+    "scene.d.ts",
+    "params.d.ts",
+    "hover.d.ts",
+    "icon-filter.d.ts",
+    "layout.d.ts",
+    "selection.d.ts",
+    "transition.d.ts",
+    "canvas.d.ts",
+    "static-skin.d.ts",
+    "color.d.ts",
+    "icons.d.ts",
+    "icon-glyphs.d.ts",
+    "icon-motion.d.ts",
+    "motion.d.ts",
+    "text.d.ts",
+    "README.md",
+    "schemas/plugin.schema.json",
+    "schemas/theme.schema.json",
+    "schemas/icon-pack.schema.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

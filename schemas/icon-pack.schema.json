@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ids": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "minLength": 1
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tint": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "accent",
+                      "foreground"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "apps": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "minLength": 1
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tint": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "accent",
+                      "foreground"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "paths": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "minLength": 1
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tint": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "accent",
+                      "foreground"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "aumids": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "minLength": 1
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tint": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "accent",
+                      "foreground"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "androidPackages": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "minLength": 1
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tint": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "accent",
+                      "foreground"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "androidAliases": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "kinds": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "base": {
+                "type": "string",
+                "minLength": 1
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tint": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "accent",
+                      "foreground"
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "types": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "knownFolders": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "appIds": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "tint": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "none",
+            "accent",
+            "foreground"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      ]
+    },
+    "unmatched": {
+      "type": "object",
+      "properties": {
+        "back": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

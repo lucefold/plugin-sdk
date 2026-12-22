@@ -64,7 +64,7 @@ export interface LayoutScroll {
 export interface LayoutDefinition {
     /** Declared in `plugin.json` `contributes.layouts`. */
     readonly id: string;
-    /** The params a page may set (`@luce/plugin-sdk/params`). */
+    /** The params a page may set (`@lucefold/plugin-sdk/params`). */
     readonly params?: ParamTable;
     readonly scroll: LayoutScroll;
     /** Whether its members are compact by default: only the icon at rest, the

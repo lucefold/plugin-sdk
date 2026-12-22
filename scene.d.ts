@@ -1,5 +1,5 @@
 /**
- * Desktop scene contract (`@luce/plugin-sdk/scene`).
+ * Desktop scene contract (`@lucefold/plugin-sdk/scene`).
  *
  * A desktop scene is ordinary three.js code (the desktop's `WebGLRenderer`)
  * that decides WHERE the desktop's icons are presented in a 3D world and HOW
@@ -36,14 +36,14 @@
  * surface, units = px, +x along the layout's right, +y along its up, +z out
  * of the surface; the card is `frame.width × frame.height`.
  *
- * Params: a definition may declare a `params` table (`@luce/plugin-sdk/params`);
+ * Params: a definition may declare a `params` table (`@lucefold/plugin-sdk/params`);
  * the `scene` aspect's `{ "use": "<id>", "params": { … } }` sets them, Settings
  * and the theme playground render their controls, and the scene reads the
  * resolved values (every key present, each in range) from `context.params`.
- * When they change the host calls the instance's `onParamsChange` — a scene
- * that declares params must implement it (the host refuses one that does
- * not), and applies the values in place: no re-create, so a Settings slider
- * never rebuilds the world.
+ * Declare `groundShadow: { type: "boolean", default: true }` to let the
+ * background receive desktop shadows. Omit it to keep the background clear.
+ * The host applies this parameter itself. Other params require an
+ * `onParamsChange` callback to update the world in place.
  *
  * Color: write colors and textures as in any sRGB three.js app (the host
  * encodes built-in materials to sRGB). No tone mapping: keep lights
@@ -427,7 +427,7 @@ export interface DesktopSceneInstance<Context = DesktopSceneContext> {
     update?(frame: SceneFrame, context: Context): void;
     /** The theme or reduced motion changed (entities update afterwards). */
     onThemeChange?(context: Context): void;
-    /** `context.params` changed; required when the definition declares params. */
+    /** Required for scene-defined controls other than the host-managed boolean `groundShadow`. */
     onParamsChange?(context: Context): void;
     resize?(context: Context): void;
     dispose?(): void;

@@ -16,7 +16,7 @@
  *   defineHover,
  *   defineSelectionEffect,
  *   defineIconFilter
- * } from "@luce/plugin-sdk";
+ * } from "@lucefold/plugin-sdk";
  * export default definePlugin({
  *   scenes: [dotsScene],
  *   cardSkins: [paperSkin],
@@ -69,16 +69,16 @@ export { defineCardSkin, defineGpuWidget, defineHover, defineIconFilter, defineL
 export interface LucePluginModule {
     readonly widgets?: readonly GpuWidgetDefinition[];
     readonly layouts?: readonly LayoutDefinition[];
-    /** Card skins (`defineCardSkin`, `@luce/plugin-sdk/card`): Canvas2D painters, GLSL patterns or GLSL surfaces. */
+    /** Card skins (`defineCardSkin`, `@lucefold/plugin-sdk/card`): Canvas2D painters, GLSL patterns or GLSL surfaces. */
     readonly cardSkins?: readonly CardSkinDefinition[];
     readonly scenes?: readonly DesktopSceneDefinition[];
-    /** Scene transitions (`defineTransition`, `@luce/plugin-sdk/transition`). */
+    /** Scene transitions (`defineTransition`, `@lucefold/plugin-sdk/transition`). */
     readonly transitions?: readonly TransitionDefinition[];
-    /** Hover feels (`defineHover`, `@luce/plugin-sdk/hover`). */
+    /** Hover feels (`defineHover`, `@lucefold/plugin-sdk/hover`). */
     readonly hovers?: readonly HoverFeelDefinition[];
-    /** Selection effects (`defineSelectionEffect`, `@luce/plugin-sdk/selection`). */
+    /** Selection effects (`defineSelectionEffect`, `@lucefold/plugin-sdk/selection`). */
     readonly selectionEffects?: readonly SelectionEffectDefinition[];
-    /** Icon filters (`defineIconFilter`, `@luce/plugin-sdk/icon-filter`). */
+    /** Icon filters (`defineIconFilter`, `@lucefold/plugin-sdk/icon-filter`). */
     readonly iconFilters?: readonly IconFilterDefinition[];
 }
 /**

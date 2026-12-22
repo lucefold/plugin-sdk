@@ -1,6 +1,6 @@
 /**
- * Color math on packed `0xRRGGBB` ints (`@luce/plugin-sdk/gpu` paints
- * carry them): HSL conversion, mixing, lightness, luma and CSS strings, and
+ * Color math on packed `0xRRGGBB` ints (`@lucefold/plugin-sdk/gpu` paints
+ * carry them): OKLab and HSL conversion, mixing, lightness, luma and CSS strings, and
  * whether the theme is dark. This module owns the channel math; the
  * paint-level helpers in `/gpu` (`gpuWidgetPaintToCss`,
  * `mixGpuWidgetPaints`) apply it to a paint's color and alpha.
@@ -12,6 +12,40 @@ export interface HslColor {
     s: number;
     l: number;
 }
+/** OKLab perceptual lightness (0..1) and opponent axes a/b. */
+export interface Oklab {
+    L: number;
+    a: number;
+    b: number;
+}
+export declare function srgbChannelToLinear(channel: number): number;
+/** Linear relative luminance for an opaque sRGB color. */
+export declare function relativeLuminance(color: number): number;
+/** WCAG 2 contrast ratio of two opaque packed colors (1..21). */
+export declare function contrastRatio(first: number, second: number): number;
+/** Björn Ottosson's reference conversion, from a packed sRGB color. */
+export declare function colorToOklab(color: number): Oklab;
+/** Converts OKLab back to a packed 0xRRGGBB int (channels clamp to 0..255). */
+export declare function oklabToColorInt(lab: Oklab): number;
+/** The largest factor in [0, 1] of the tint (a, b) that keeps lightness `L` inside sRGB. */
+export declare function gamutChromaFactor(L: number, a: number, b: number): number;
+/** Move to an OKLab lightness, retaining hue and fitting chroma to sRGB. */
+export declare function toneAt({ a, b }: Oklab, lightness: number, maxChroma?: number): number;
+/** Packed sRGB tones for opaque materials. Use ink and muted over base or
+ * mid, and print over paper. Interactive marks use the theme's accent roles. */
+export interface GpuMaterialColors {
+    readonly base: number;
+    readonly mid: number;
+    readonly tint: number;
+    readonly reflection: number;
+    readonly flare: number;
+    readonly ink: number;
+    readonly muted: number;
+    readonly paper: number;
+    readonly print: number;
+}
+/** Project the source color into material roles independently of control contrast. */
+export declare function materialColors(color: number, mode: GpuWidgetTokens["mode"]): GpuMaterialColors;
 export declare function rgbToHsl(color: number): HslColor;
 export declare function hslToRgb({ h, s, l }: HslColor): number;
 /** `color` with its hue turned by `hueShift` degrees and its saturation

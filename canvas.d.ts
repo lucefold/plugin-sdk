@@ -1,5 +1,5 @@
 /**
- * Canvas2D helpers for GPU widget faces (`@luce/plugin-sdk/gpu`): the
+ * Canvas2D helpers for GPU widget faces (`@lucefold/plugin-sdk/gpu`): the
  * token font stack, text measuring, fitting, wrapping and morphing,
  * rounded-rect paths, the media scrim, offscreen layer surfaces and cached
  * stable layers, static skins, the card radius, paint-time hit regions and the transient
@@ -8,6 +8,8 @@
  * the card under it, with every host state (hover, selection, drop target).
  */
 import { hitTestRegions, toLocalPoint, type Disposable, type GpuWidgetContext, type GpuWidgetPaint, type GpuWidgetTokens, type HitRegion, type TextMorph } from "./gpu.js";
+import { canCreateDrawingCanvas, createDrawingCanvas } from "./drawingCanvas.js";
+export { canCreateDrawingCanvas, createDrawingCanvas };
 export { hitTestRegions, toLocalPoint, type HitRegion };
 export { compileStaticSkin, createStaticSkin, readNinePatchGuides, importNinePatch, matchRepeats, checkRepeats, type StaticSkinSpec, type StaticSkin, type StaticSkinPlan } from "./static-skin.js";
 /** The faces after a theme's first family, shared by every text surface:

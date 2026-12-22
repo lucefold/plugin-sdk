@@ -1,7 +1,9 @@
 /**
  * Card skin author contract (ADR-0035): a card skin is what the `card` aspect
- * picks (`{ "use": "<id>", "params": { … } }`) to draw the body of every
- * desktop card. One asset kind, three ways to draw it:
+ * picks (`{ "use": "<id>", "params": { … } }`) to draw the host card body.
+ * Widgets with the default surface paint over it. A widget that declares
+ * `surface: "owns"` supplies its own artwork. Filled icons retain their own
+ * crop and alpha above the card. Choose one of three implementations.
  *
  * - a **painter** (`paint`): Canvas2D, painted once per theme into a texture
  *   every card shows — a static look, cheap at any card count;
@@ -34,12 +36,10 @@
  * Surface contract
  *
  * - `glsl` defines `vec4 surface(Card card, Params params)` and any helpers it
- *   needs. It returns the card body's color as **straight (not
- *   premultiplied) sRGB** with alpha, each channel 0..1 (clamped). The host
- *   premultiplies it, lays the classic selection tint, the border, rounded
- *   corners and media over it, the rim light, hover sheen and selection
- *   effect on top, bends it onto the stage and runs the transition tail
- *   (dissolve, glow, clip).
+ *   needs. Return the body color as **straight sRGB** with alpha, each channel
+ *   clamped to 0..1. The host premultiplies once, applies classic selection
+ *   above the body and composites widget content on the rounded card. The host
+ *   handles borders, interaction effects, stage bend and transitions.
  * - `Card` carries `uv` (0..1, y up), `size` (px), `hover`, `press`,
  *   `pointer` (card-local 0..1), `time` (seconds), `selected`, the card's
  *   `fill` (its resting paint: the host draws the classic selection over
@@ -53,7 +53,7 @@
  *   ground), and `emphasis`, how much it is the entity of interest (0 … 1:
  *   hovered, in hand, a drop target, a raised selection, a layout's focus;
  *   its shadows take the full light at 1 and the theme's resting share at
- *   0). `elevationLightAlpha` (`@luce/plugin-sdk/color`) is the
+ *   0). `elevationLightAlpha` (`@lucefold/plugin-sdk/color`) is the
  *   light law the host applies to `height` after your surface.
  * - `Params` has one field per param, in table order: `number` → `float`,
  *   `boolean` → `float` (0 or 1), `color` → `vec4` (straight sRGB, alpha
@@ -108,9 +108,9 @@
  * - `pattern` defines `vec4 pattern(Texel texel, Params params, Palette palette)`
  *   and any helpers it needs. It returns one texel's color as **straight sRGB**
  *   with alpha, each channel 0..1 (clamped); alpha below 1 lets the card's
- *   resting fill show through. The host stretches the texture over each card
- *   (cover), then lays the border, rounded corners, selection, rim light and
- *   hover sheen over it like any card body.
+ *   resting fill show through. The host scales the square to the card's long
+ *   edge, crops it centrally and composites the classic selection tint over
+ *   it. Widget content and icons keep independent texture coordinates.
  * - `Texel` carries `uv` (0..1 across the texture, y up, as `card.uv`),
  *   `size` (the texture edge in px) and `time` (seconds; 0 for a still
  *   pattern). There is no per-card input: every card shows the same texture.

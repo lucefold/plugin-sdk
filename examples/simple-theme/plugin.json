@@ -1,0 +1,14 @@
+{
+  "api": "1.17",
+  "id": "acme.tide",
+  "name": "Tidal Pool",
+  "version": "1.0.0",
+  "files": ["theme.json"],
+  "contributes": { "themes": ["theme.json"] },
+  "i18n": {
+    "zh-CN": {
+      "name": "潮汐湾",
+      "contributions": { "acme.tide.pool": { "name": "潮汐湾" } }
+    }
+  }
+}

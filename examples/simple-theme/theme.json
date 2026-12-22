@@ -1,0 +1,13 @@
+{
+  "id": "acme.tide.pool",
+  "name": "Tidal Pool",
+  "version": "1.0.0",
+  "aspects": {
+    "accent": { "light": "#006d69", "dark": "#62e4d4" },
+    "palette": {
+      "light": { "--luce-color-surface-ground": "#e6f5f2" },
+      "dark": { "--luce-color-surface-ground": "#0b2226" }
+    },
+    "card": { "use": "luce.host.prism" }
+  }
+}

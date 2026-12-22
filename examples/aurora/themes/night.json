@@ -1,0 +1,28 @@
+{
+  "id": "acme.aurora.night",
+  "name": "Aurora Night",
+  "version": "1.0.0",
+  "companionWidgets": ["acme.aurora.dial"],
+  "aspects": {
+    "accent": { "light": "#38bdf8", "dark": "#38bdf8" },
+    "palette": {
+      "dark": {
+        "--luce-color-surface-ground": "#0b1120"
+      }
+    },
+    "card": {
+      "use": "acme.aurora.glass",
+      "params": { "glow": 0.75, "tint": "#38bdf8" }
+    },
+    "pageTransition": {
+      "use": "acme.aurora.pop",
+      "params": { "scale": 0.3, "durationScale": 1.1 }
+    },
+    "selection": {
+      "use": "luce.foundation.hud-lock"
+    },
+    "hover": {
+      "use": "luce.host.default"
+    }
+  }
+}

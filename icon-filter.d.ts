@@ -50,7 +50,7 @@
  *   A param change re-bakes every icon; nothing recompiles. The aspect's own
  *   `amount` param (0..1, the blend with the original) is not yours to
  *   declare.
- * - `Palette` is a card pattern's (`@luce/plugin-sdk/card`, "Pattern
+ * - `Palette` is a card pattern's (`@lucefold/plugin-sdk/card`, "Pattern
  *   contract"): theme palette roles with author defaults. A theme or light /
  *   dark change re-bakes every icon.
  * - The GLSL rules of a card surface apply (no storage qualifiers, no `main`,

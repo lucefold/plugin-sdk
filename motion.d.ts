@@ -41,7 +41,7 @@ export declare const easeStandardControlPoints: readonly [0.23, 1, 0.32, 1];
 export declare const easeStandard: (x: number) => number;
 /** The DOM's `--luce-ease-in-out`, `cubic-bezier(0.77, 0, 0.175, 1)`: a
  *  strong ease in and out, the curve of every turning point of the animated
- *  icons (`@luce/plugin-sdk/icons`). */
+ *  icons (`@lucefold/plugin-sdk/icons`). */
 export declare const easeInOutControlPoints: readonly [0.77, 0, 0.175, 1];
 export declare const easeInOut: (x: number) => number;
 /** The motion duration tokens' defaults (ms): the one table the `timing`

@@ -1,5 +1,5 @@
 /**
- * GPU widget contract (`@luce/plugin-sdk/gpu`).
+ * GPU widget contract (`@lucefold/plugin-sdk/gpu`).
  *
  * A GPU widget paints a card face using Canvas2D or a host-rendered texture
  * layer. Hosts present it in the three scene (live texture on a curved card),
@@ -19,6 +19,8 @@
  *   `ctx.elevation` (shadow half) — never hand-rolled tween curves or
  *   hand-rolled gradient shadows.
  */
+import { type GpuMaterialColors } from "./color.js";
+import type { ParamValue, ParamValues } from "./params.js";
 import type { SceneTextureLayerOptions, SceneThreeModule } from "./scene.js";
 /** Packed RGB + alpha: the paint of every token, the GPU scene's included. */
 export interface GpuWidgetPaint {
@@ -30,13 +32,14 @@ export interface GpuWidgetPaint {
 /**
  * Theme token snapshot handed to widgets. Field-for-field aligned with the
  * GPU scene theme so a widget's shader/canvas palette always matches the
- * stage; the engine has an alignment test guarding this. Widgets must never
- * hard-code raw colors or durations — the user accent always wins.
+ * stage; the engine has an alignment test guarding this.
  */
 export interface GpuWidgetTokens {
     /** The theme's resolved mode: the one answer to "is the theme dark"
-     *  (`isDarkTheme`, `@luce/plugin-sdk/color`). */
+     *  (`isDarkTheme`, `@lucefold/plugin-sdk/color`). */
     mode: "light" | "dark";
+    /** Surface, reflection and lettering tones of the source accent, before control adjustments. */
+    readonly material: GpuMaterialColors;
     /** Desktop object surfaces (cards, containers, widgets):
      *  `--luce-color-surface-card`, `-card-sunken` and `-card-raised`, not the
      *  application window surfaces. They may be translucent (glass). Every
@@ -234,7 +237,7 @@ export interface GpuWidgetMotionTiming {
     preset?: GpuWidgetMotionPreset;
     /** Explicit duration in ms; wins over `preset`. */
     duration?: number;
-    /** Bounce of the spring (`springFromDuration`, `@luce/plugin-sdk/motion`):
+    /** Bounce of the spring (`springFromDuration`, `@lucefold/plugin-sdk/motion`):
      *  0 lands critically damped; above 0 the value sails past its target and
      *  swings back. */
     bounce?: number;
@@ -318,6 +321,8 @@ export interface GpuWidgetMedia {
     /** The default face. Its CSS-pixel transform follows backing-store resets. */
     readonly ctx2d: CanvasRenderingContext2D;
     readonly dpr: number;
+    /** Live host preference for reduced off-screen image retention. */
+    readonly lowMemory?: boolean;
     /** Await once in `setup` or `restore` instead of using `ctx2d`. Build the
      * scene there, then update its pose and uniforms in `paint`. The host
      * owns the target, resolution, presentation and lifetime. */
@@ -330,6 +335,21 @@ export interface GpuWidgetMedia {
 export interface GpuWidgetStorage {
     get<T = unknown>(key: string): Promise<T | undefined>;
     set(key: string, value: unknown): Promise<void>;
+}
+export interface GpuWidgetSettingsSnapshot {
+    readonly values: ParamValues;
+    readonly overrides: ParamValues;
+}
+/** Declared, validated per-instance preferences managed by the host. */
+export interface GpuWidgetSettings {
+    readonly ready: Promise<void>;
+    readonly values: ParamValues;
+    readonly overrides: ParamValues;
+    get<T extends ParamValue = ParamValue>(key: string): T | undefined;
+    has(key: string): boolean;
+    onChanged(cb: (snapshot: GpuWidgetSettingsSnapshot) => void): Disposable;
+    set(key: string, value: ParamValue): Promise<void>;
+    reset(key?: string): Promise<void>;
 }
 /** The longest storage key the host accepts. */
 export declare const GPU_WIDGET_STORAGE_MAX_KEY_LENGTH = 128;
@@ -610,6 +630,8 @@ export interface GpuWidgetMediaSessionChoice {
 }
 /** What the system's media session is playing (Windows SMTC on the desktop). */
 export interface GpuWidgetNowPlaying {
+    /** The last good snapshot is retained while the media source is unavailable. */
+    readonly stale?: boolean | undefined;
     /** Stable per source app; changes when another app takes over. */
     readonly sessionId: string;
     readonly sourceAppName?: string | undefined;
@@ -642,8 +664,9 @@ export interface GpuWidgetNowPlaying {
     readonly albumTitle: string;
     /** Album art URL, absent when the app provides none or it is still loading. */
     readonly artworkUrl?: string | undefined;
-    /** Host-owned square cover and sampled 0xRRGGBB colors. Draw the current
-     *  snapshot's cover without closing it. A missing color is null. */
+    /** Draw the host-owned square cover without closing it. Reading tint or
+     * reflection can request asynchronous 0xRRGGBB sampling. A color is null
+     * while pending or unavailable. Read the new snapshot when notified. */
     readonly artwork?: {
         readonly cover: CanvasImageSource;
         readonly tint: number | null;
@@ -891,6 +914,8 @@ export interface GpuWidgetBaseContext {
         on(kind: GpuWidgetPointerEventKind, cb: (point: GpuWidgetPointerPoint) => void): Disposable;
     };
     readonly storage: GpuWidgetStorage;
+    /** Per-copy values declared in the widget's `plugin.json` contribution. */
+    readonly settings: GpuWidgetSettings;
     readonly host: GpuWidgetHostInfo;
     /**
      * Host-provided screen rect of the widget's card surface (viewport CSS px),
@@ -938,9 +963,11 @@ export interface GpuWidgetDefinition<S = unknown> {
         readonly columnSpan: number;
         readonly rowSpan: number;
     };
-    /** Plugin API 1.2: "face" (default) paints over the host card. With "owns"
-     *  the widget supplies the whole surface, so transparent pixels reveal the
-     *  scene. The host still draws interaction feedback. */
+    /** Plugin API 1.2. Omit for content over the theme card ("face"). Clear the
+     *  frame to transparent before painting. Photos and video can cover any
+     *  part of the card. Use "owns" when the artwork supplies the whole surface
+     *  and transparent pixels must reveal the scene. Both keep the host clip,
+     *  placement and interaction feedback when the card background is hidden. */
     readonly surface?: "face" | "owns";
     /** Create instance state. May be async (storage restore). Do not paint here. */
     setup(ctx: GpuWidgetContext): S | Promise<S>;
@@ -949,8 +976,8 @@ export interface GpuWidgetDefinition<S = unknown> {
     update?(ctx: GpuWidgetContext, state: S, dtSeconds: number): void;
     /**
      * Retained paint: the ONLY place widget pixels are produced. Triggered after
-     * setup, on states/tokens/resize, on a change to a system-status family it
-     * has read, on `markDirty()`, and on every frame with time activity — never
+     * setup, on states/resize, on relevant token changes, on a change to a system-status
+     * family it has read, on `markDirty()`, and on every frame with time activity — never
      * while `states.hidden`: those wait for one catch-up paint on show.
      */
     paint(ctx: GpuWidgetContext, state: S): void;

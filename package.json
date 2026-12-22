@@ -1,9 +1,15 @@
 {
-  "name": "@luce/plugin-sdk",
-  "version": "1.9.0",
+  "name": "@lucefold/plugin-sdk",
+  "version": "1.17.2",
   "description": "TypeScript declarations and JSON schemas for LuceDesk plugins",
   "author": "Sionspota",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://lucefold.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hymnly133/Sapphire-Neo.git",
+    "directory": "packages/plugin-sdk"
+  },
   "type": "module",
   "types": "./index.d.ts",
   "exports": {
@@ -57,27 +63,33 @@
     "index.d.ts",
     "card.d.ts",
     "gpu.d.ts",
-    "scene.d.ts",
+    "color.d.ts",
     "params.d.ts",
+    "scene.d.ts",
     "hover.d.ts",
     "icon-filter.d.ts",
     "layout.d.ts",
     "selection.d.ts",
     "transition.d.ts",
     "canvas.d.ts",
+    "drawingCanvas.d.ts",
     "static-skin.d.ts",
-    "color.d.ts",
     "icons.d.ts",
     "icon-glyphs.d.ts",
     "icon-motion.d.ts",
     "motion.d.ts",
     "text.d.ts",
     "README.md",
+    ".agents/skills/lucedesk-plugin-author/SKILL.md",
+    ".agents/skills/lucedesk-widget-design/SKILL.md",
+    "LICENSE",
+    "CHANGELOG.md",
     "schemas/plugin.schema.json",
     "schemas/theme.schema.json",
     "schemas/icon-pack.schema.json"
   ],
   "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
     "access": "public"
   }
 }

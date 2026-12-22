@@ -1,0 +1,27 @@
+{
+  "api": "1.17",
+  "id": "acme.hello",
+  "name": "Hello Widget",
+  "version": "1.0.0",
+  "entry": "entry.mjs",
+  "files": ["entry.mjs"],
+  "contributes": {
+    "widgets": [
+      {
+        "id": "acme.hello.smile",
+        "name": "Hello, Smile!",
+        "description": "Click the smiley to make it wink.",
+        "tag": "decoration"
+      }
+    ]
+  },
+  "i18n": {
+    "zh-CN": {
+      "name": "问好小组件",
+      "contributions": {
+        "acme.hello.smile": { "name": "你好，笑脸！", "description": "点击笑脸，看它眨眼。" }
+      },
+      "messages": { "hello": "你好！", "wink": "很高兴见到你！" }
+    }
+  }
+}

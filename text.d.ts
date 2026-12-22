@@ -1,5 +1,5 @@
 /**
- * SDF text pipeline (`@luce/plugin-sdk/text`) — crisp, resolution-independent
+ * SDF text pipeline (`@lucefold/plugin-sdk/text`) — crisp, resolution-independent
  * text for widget canvases.
  *
  * The desktop and widgets share glyph metrics, rasterization and distance
@@ -166,8 +166,8 @@ export declare function imageAlphaPlane(image: ImageData): Uint8ClampedArray;
  */
 export declare function rasterizeSdfTextGlyph(ctx: CanvasRenderingContext2D, character: string, style: SdfTextStyle, cellWidth: number): Uint8ClampedArray;
 export interface SdfTextPainterOptions {
-    /** Injectable for tests; defaults to `document.createElement("canvas")`.
-     *  When no DOM canvas is available the painter degrades to a no-op with
+    /** Injectable for tests. Defaults to the host drawing canvas factory.
+     *  When no drawing canvas is available the painter degrades to a no-op with
      *  `available === false` (mock hosts, Node tests). */
     createCanvas?: SdfTextCanvasFactory;
     /** Max cached glyph cells (LRU). Default 512. */
@@ -226,7 +226,7 @@ export interface SdfTextSprite {
     advance: number;
 }
 export interface SdfTextPainter {
-    /** False when no DOM canvas exists (mock hosts, Node); draws become no-ops
+    /** False when no drawing canvas exists (mock hosts, Node); draws become no-ops
      *  and measures return monospace fallbacks. */
     readonly available: boolean;
     measure(text: string, style: SdfTextStyle, fontSize: number): {

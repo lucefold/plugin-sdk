@@ -34,7 +34,7 @@
  *   look (accent fill and border). Whatever the overlay draws, the host lays
  *   its keyboard-focus ring over a focused card that is not selected (a
  *   selected card is marked by the overlay itself).
- * - `Card` is the card surface struct (`@luce/plugin-sdk/card`), its
+ * - `Card` is the card surface struct (`@lucefold/plugin-sdk/card`), its
  *   `level`, `height` and `emphasis` (ADR-0041) included. `Selection`
  *   carries `strength` (committed 1, live-marquee preview 0.55, blooming),
  *   `pending`, `focused`, `dim`, `confirm` (the one-shot commit envelope),
